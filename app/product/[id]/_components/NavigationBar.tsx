@@ -12,18 +12,21 @@ const NavigationBar = () => {
             <div className="flex justify-between gap-2 lg:gap-5 items-center">
 
                 <div className="flex lg:gap-4 gap-2 items-center ">
-                    <div className="bg-linear-to-br from-purple-600 to-blue-200 lg:w-10 w-12 h-10 lg:h-10 flex justify-center items-center rounded-2xl">
-                    <ShoppingCart  className='text-white ' />
+                    <div className="relative lg:w-12 w-12 h-12 lg:h-12 flex justify-center items-center rounded-2xl
+                                                       bg-gradient-to-br from-purple-600 via-pink-500 to-blue-400
+                                                       shadow-lg">
+                        <ShoppingCart className='text-white text-xl lg:text-2xl' />
+
                     </div>
                     <h1 className='font-bold text-[10px] lg:text-xl text-white '>Ecommerce App</h1>
                 </div>
 
-               
+
                 <div className='flex gap-1'>
-                    <Button><FaHome /><span  className='sm:flex gap-5 hidden'> Home</span></Button>
-                    <Button ><MdOutlineContactPage  /><span  className='sm:flex gap-5 hidden'>Pages</span></Button>
-                    <Button ><FaCartShopping/><span  className='sm:flex gap-5 hidden'> Cart</span></Button>
-                    <Button ><FaPhone /> <span  className='sm:flex gap-5 hidden'>Contact us</span></Button>
+                    <Button><FaHome /><span className='sm:flex gap-5 hidden'> Home</span></Button>
+                    <Button ><MdOutlineContactPage /><span className='sm:flex gap-5 hidden'>Pages</span></Button>
+                    <Button ><FaCartShopping /><span className='sm:flex gap-5 hidden'> Cart</span></Button>
+                    <Button ><FaPhone /> <span className='sm:flex gap-5 hidden'>Contact us</span></Button>
                 </div>
 
             </div>

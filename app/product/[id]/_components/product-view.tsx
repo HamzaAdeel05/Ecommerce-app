@@ -9,14 +9,15 @@ import { FaCcMastercard, FaCcPaypal, FaCcVisa } from 'react-icons/fa';
 import { GoPackageDependencies } from 'react-icons/go';
 import NavigationBar from './NavigationBar';
 import { useCartContext } from '@/context/CardContext';
+import Link from 'next/link';
 
 interface Ptype {
     name: string,
     image: string,
     description: string,
     price: number,
-    id:string
-    _id:string
+    id: string
+    _id: string
 }
 
 export default function ProductView({ productId }: { productId: string }) {
@@ -46,7 +47,7 @@ export default function ProductView({ productId }: { productId: string }) {
 
                 <NavigationBar />
             </div>
-            <div className='lg:px-20 py-30'>
+            <div className='lg:px-20 py-30 px-5'>
                 {!singleProduct ? (
                     <p>Loading product...</p>
                 ) : (
@@ -61,7 +62,7 @@ export default function ProductView({ productId }: { productId: string }) {
 
                                 <h2 className='font-bold text-xl'>Description:</h2>
                                 <p className='font-medium text-gray-500'>{singleProduct.description}</p>
-                                <p className='text-4xl font-bold'>${singleProduct.price}</p>
+                                <p className='text-4xl font-bold text-center lg:text-left'>${singleProduct.price}</p>
                                 <div className="flex gap-4 w-full">
                                     <Button className='bg-purple-500 hover:opacity-50 w-[50%] py-6 '
                                         onClick={() => addToCart({
@@ -72,11 +73,17 @@ export default function ProductView({ productId }: { productId: string }) {
                                             image: singleProduct.image,
                                         })}
                                     >Add to cart</Button>
-                                    <Button variant={'outline'} className=' text-purple-500 w-[50%] py-6 border-purple-500 hover:bg-purple-500 hover:text-white'>Buy now</Button>
+                                    <Button onClick={() => addToCart({
+                                        id: singleProduct.id || singleProduct._id,
+                                        name: singleProduct.name,
+                                        price: singleProduct.price,
+                                        qty: 1, // initial quantity
+                                        image: singleProduct.image,
+                                    })} variant={'outline'} className=' text-purple-500 w-[50%] py-6 border-purple-500 hover:bg-purple-500 hover:text-white' asChild><Link href='/checkout'> Buy now </Link></Button>
                                 </div>
                                 <p className='text-gray-500 cursor-pointer underline '>Delivery and conditions</p>
-                                <h3 className='font-bold text-lg'>Secure your payment guarantee.</h3>
-                                <div className="flex gap-6">
+                                <h3 className='font-bold text-lg text-center lg:text-left'>Secure your payment guarantee.</h3>
+                                <div className="flex gap-6 justify-center">
                                     <FaCcVisa className='text-yellow-400' size={40} />
                                     <FaCcMastercard className='text-orange-500' size={40} />
                                     <FaCcPaypal className='text-blue-500' size={40} />
